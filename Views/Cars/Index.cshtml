@@ -1,0 +1,84 @@
+﻿@model IEnumerable<MayaAutoInventory.Models.Car>
+
+@{
+    ViewData["Title"] = "Index";
+}
+
+<h1>Index</h1>
+
+<p>
+    <a asp-action="Create">Create New</a>
+</p>
+@{
+    ViewData["Title"] = "Car Inventory";
+}
+
+<h2>Car Inventory</h2>
+
+<form asp-action="Index" method="get" class="mb-3">
+    <div class="input-group" style="max-width: 450px;">
+        <input type="text" name="searchString" value="@ViewData["CurrentFilter"]"
+               class="form-control" placeholder="Search by VIN, Engine, Make, Model, or Warehouse..." />
+        <button class="btn btn-primary" type="submit">Search</button>
+        <a asp-action="Index" class="btn btn-outline-secondary">Clear</a>
+    </div>
+</form>
+
+<table class="table table-striped table-hover">
+    <thead class="table-dark">
+        <tr>
+            <th>Make</th>
+            <th>Model</th>
+            <th>Year</th>
+            <th>VIN</th>
+            <th>Engine #</th>
+            <th>Color</th>
+            <th>Status</th>
+            <th>Warehouse</th>
+            <th>Added By</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.Make</td>
+                <td>@item.Model</td>
+                <td>@item.Year</td>
+                <td>@item.VIN</td>
+                <td>@item.EngineNumber</td>
+                <td>@item.Color</td>
+                <td>
+                    @if (item.Status == "Available")
+                    {
+                        <span class="badge bg-success">@item.Status</span>
+                    }
+                    else if (item.Status == "Sold")
+                    {
+                        <span class="badge bg-danger">@item.Status</span>
+                    }
+                    else if (item.Status == "Reserved")
+                    {
+                        <span class="badge bg-warning text-dark">@item.Status</span>
+                    }
+                    else
+                    {
+                        <span class="badge bg-secondary">@item.Status</span>
+                    }
+                </td>
+                <td>@item.Warehouse?.WarehouseName</td>
+                <td>@item.AddedByUser?.FullName</td>
+                <td>
+                    <a asp-action="Details" asp-route-id="@item.CarID" class="btn btn-sm btn-outline-primary">View</a>
+                    <a asp-action="Edit" asp-route-id="@item.CarID" class="btn btn-sm btn-outline-secondary">Edit</a>
+                    <a asp-action="Delete" asp-route-id="@item.CarID" class="btn btn-sm btn-outline-danger">Delete</a>
+                    <a asp-action="Move" asp-route-id="@item.CarID" class="btn btn-sm btn-outline-info">Move</a>
+                    <a asp-action="MarkSold" asp-route-id="@item.CarID" class="btn btn-sm btn-outline-success">Mark Sold</a>
+                </td>
+
+            </tr>
+        }
+    </tbody>
+</table>
+

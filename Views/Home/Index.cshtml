@@ -1,0 +1,57 @@
+﻿@model MayaAutoInventory.Models.DashboardViewModel
+@{
+    ViewData["Title"] = "Dashboard";
+}
+
+<h2 class="mb-4">Dashboard</h2>
+
+<div class="row mb-4">
+
+    <div class="col-md-3">
+        <div class="card border-primary mb-3 shadow-sm">
+            <div class="card-body">
+                <h5 class="card-title">Total Cars</h5>
+                <p class="display-6 fw-bold">@Model.TotalCars</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card border-success mb-3 shadow-sm">
+            <div class="card-body">
+                <h5 class="card-title">Available</h5>
+                <p class="display-6 fw-bold text-success">@Model.AvailableCars</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card border-danger mb-3 shadow-sm">
+            <div class="card-body">
+                <h5 class="card-title">Sold</h5>
+                <p class="display-6 fw-bold text-danger">@Model.SoldCars</p>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<h4>Stock by Warehouse</h4>
+
+<table class="table table-striped" style="max-width:500px;">
+    <thead class="table-dark">
+        <tr>
+            <th>Warehouse</th>
+            <th>Cars In Stock</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var w in Model.StockByWarehouse)
+        {
+            <tr>
+                <td>@w.WarehouseName</td>
+                <td>@w.CarCount</td>
+            </tr>
+        }
+    </tbody>
+</table>

@@ -1,0 +1,31 @@
+﻿@model MayaAutoInventory.Models.Car
+
+@{
+    ViewData["Title"] = "Move Car";
+}
+
+<h2>Move Car</h2>
+<h4>@Model.Make @Model.Model (@Model.VIN)</h4>
+<hr />
+
+<form asp-action="Move" method="post">
+    <input type="hidden" name="id" value="@Model.CarID" />
+
+    <div class="mb-3">
+        <label class="form-label">Current Warehouse</label>
+        <input type="text" class="form-control" value="@Model.Warehouse?.WarehouseName" readonly />
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">New Warehouse</label>
+        <select name="ToWarehouseID" class="form-select" asp-items="ViewBag.WarehouseID"></select>
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Notes</label>
+        <textarea name="Notes" class="form-control" placeholder="Reason for movement or comments"></textarea>
+    </div>
+
+    <button type="submit" class="btn btn-primary">Confirm Move</button>
+    <a asp-action="Index" class="btn btn-outline-secondary">Cancel</a>
+</form>

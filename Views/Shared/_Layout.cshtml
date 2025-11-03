@@ -1,0 +1,143 @@
+﻿@using Microsoft.AspNetCore.Http
+@inject IHttpContextAccessor HttpContextAccessor
+
+@{
+    var userName = HttpContextAccessor.HttpContext!.Session.GetString("UserName");
+    var userRole = HttpContextAccessor.HttpContext!.Session.GetString("UserRole");
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - MayaAutoInventory</title>
+
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/MayaAutoInventory.styles.css" asp-append-version="true" />
+</head>
+<body>
+    <header>
+        <nav class="navbar navbar-expand-sm navbar-light bg-white border-bottom box-shadow mb-3">
+            <div class="container-fluid">
+
+                <a class="navbar-brand fw-bold" asp-controller="Home" asp-action="Index">
+                    MayaAutoInventory
+                </a>
+
+                <button class="navbar-toggler" type="button"
+                        data-bs-toggle="collapse"
+                        data-bs-target="#mainNavbar"
+                        aria-controls="mainNavbar"
+                        aria-expanded="false"
+                        aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <div id="mainNavbar" class="collapse navbar-collapse d-sm-inline-flex justify-content-between">
+                    <ul class="navbar-nav flex-grow-1">
+
+                        @* Dashboard is visible to anyone logged in *@
+                        @if (!string.IsNullOrEmpty(userRole))
+                        {
+                            <li class="nav-item">
+                                <a class="nav-link text-dark" asp-controller="Home" asp-action="Index">
+                                    Dashboard
+                                </a>
+                            </li>
+                        }
+
+                        @* Warehouses = Admin + Warehouse *@
+                        @if (userRole == "Admin" || userRole == "Warehouse")
+                        {
+                            <li class="nav-item">
+                                <a class="nav-link text-dark" asp-controller="Warehouses" asp-action="Index">
+                                    Warehouses
+                                </a>
+                            </li>
+                        }
+
+                        @* Cars = all logged-in roles *@
+                        @if (!string.IsNullOrEmpty(userRole))
+                        {
+                            <li class="nav-item">
+                                <a class="nav-link text-dark" asp-controller="Cars" asp-action="Index">
+                                    Cars
+                                </a>
+                            </li>
+                        }
+
+                        @* Movement History = Admin + Warehouse *@
+                        @if (userRole == "Admin" || userRole == "Warehouse")
+                        {
+                            <li class="nav-item">
+                                <a class="nav-link text-dark" asp-controller="CarMovementHistories" asp-action="Index">
+                                    Movement History
+                                </a>
+                            </li>
+                        }
+
+                        @* Users = Admin only *@
+                        @if (userRole == "Admin")
+                        {
+                            <li class="nav-item">
+                                <a class="nav-link text-dark" asp-controller="Users" asp-action="Index">
+                                    Users
+                                </a>
+                            </li>
+                        }
+
+                        @* Right-side login/logout block *@
+                        @if (!string.IsNullOrEmpty(userName))
+                        {
+                            <li class="nav-item ms-auto">
+                                <span class="nav-link text-muted">
+                                    👤 @userName (@userRole)
+                                </span>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link text-danger" asp-controller="Auth" asp-action="Logout">Logout</a>
+                            </li>
+                        }
+                        else
+                        {
+                            <li class="nav-item ms-auto">
+                                <a class="nav-link text-primary" asp-controller="Auth" asp-action="Login">Login</a>
+                            </li>
+                        }
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <div class="container">
+
+        @* Flash messages like "Car moved", "Marked sold", "Welcome back" *@
+        @if (TempData["Message"] != null)
+        {
+            <div class="alert alert-success alert-dismissible fade show mt-2" role="alert">
+                @TempData["Message"]
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            </div>
+        }
+
+        <main role="main" class="pb-3">
+            @RenderBody()
+        </main>
+    </div>
+
+    <footer class="border-top footer text-muted">
+        <div class="container small text-center text-secondary py-3">
+            &copy; 2025 - MayaAutoInventory -
+            <a asp-controller="Home" asp-action="Privacy" class="text-decoration-none">Privacy</a>
+        </div>
+    </footer>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

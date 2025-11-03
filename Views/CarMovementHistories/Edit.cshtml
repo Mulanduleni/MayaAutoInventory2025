@@ -1,0 +1,59 @@
+﻿@model MayaAutoInventory.Models.CarMovementHistory
+
+@{
+    ViewData["Title"] = "Edit";
+}
+
+<h1>Edit</h1>
+
+<h4>CarMovementHistory</h4>
+<hr />
+<div class="row">
+    <div class="col-md-4">
+        <form asp-action="Edit">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <input type="hidden" asp-for="MovementID" />
+            <div class="form-group">
+                <label asp-for="CarID" class="control-label"></label>
+                <select asp-for="CarID" class="form-control" asp-items="ViewBag.CarID"></select>
+                <span asp-validation-for="CarID" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="FromWarehouseID" class="control-label"></label>
+                <select asp-for="FromWarehouseID" class="form-control" asp-items="ViewBag.FromWarehouseID"></select>
+                <span asp-validation-for="FromWarehouseID" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="ToWarehouseID" class="control-label"></label>
+                <select asp-for="ToWarehouseID" class="form-control" asp-items="ViewBag.ToWarehouseID"></select>
+                <span asp-validation-for="ToWarehouseID" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="MovedByUserID" class="control-label"></label>
+                <select asp-for="MovedByUserID" class="form-control" asp-items="ViewBag.MovedByUserID"></select>
+                <span asp-validation-for="MovedByUserID" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="MovedDate" class="control-label"></label>
+                <input asp-for="MovedDate" class="form-control" />
+                <span asp-validation-for="MovedDate" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Notes" class="control-label"></label>
+                <input asp-for="Notes" class="form-control" />
+                <span asp-validation-for="Notes" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <input type="submit" value="Save" class="btn btn-primary" />
+            </div>
+        </form>
+    </div>
+</div>
+
+<div>
+    <a asp-action="Index">Back to List</a>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}
